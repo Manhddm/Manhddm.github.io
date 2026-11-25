@@ -78,6 +78,7 @@ const config = {
   ],
 
   plugins: [
+    './src/plugins/blogMetadataPlugin.js',
     function docsClientShimPlugin() {
       return {
         name: 'docs-client-shim-plugin',

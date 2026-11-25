@@ -327,6 +327,17 @@ aside[class^='sidebar_'] {
   border-color: transparent;
 }
 
+a.skill-badge--link {
+  text-decoration: none !important;
+  color: var(--color-text);
+}
+
+a.skill-badge--link:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  transform: translateY(-1px);
+}
+
 /* Phong cách bài viết Blog & Code Block (không dùng backdrop-filter trên article dài để tránh lỗi sọc trắng) */
 main article {
   background-color: var(--color-card);

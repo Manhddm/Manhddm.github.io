@@ -1,0 +1,128 @@
+.pageTitle {
+  text-align: center;
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+  font-weight: 800;
+  margin-bottom: 2rem;
+}
+
+.projectsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+.thumbWrap {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 1.25rem;
+  border: 1px solid var(--color-card-outline);
+}
+
+.thumbImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.metaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.genreBadge {
+  background-color: var(--color-secondary);
+  color: rgb(25, 18, 12);
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 0.25rem 0.7rem;
+  border-radius: 8px;
+}
+
+.periodText,
+.statusText {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-alt-text);
+}
+
+.projectTitle {
+  font-size: 1.65rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+
+.detailGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.detailLabel {
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-alt-text);
+  margin-bottom: 0.35rem;
+}
+
+.detailText {
+  margin-bottom: 0;
+  line-height: 1.68;
+}
+
+.metricsBox {
+  background-color: var(--color-background);
+  border: 1px solid var(--color-card-outline);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.15rem;
+}
+
+.metricsList {
+  margin: 0.25rem 0 0;
+  padding-left: 1.2rem;
+  line-height: 1.7;
+}
+
+.techRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 1.25rem;
+}
+
+.linkRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.emptyTitle {
+  font-size: 1.35rem;
+  margin-bottom: 0.75rem;
+  font-weight: 800;
+  color: var(--color-title-text);
+}
+
+.emptyDesc {
+  color: var(--color-alt-text);
+  font-size: 1.05rem;
+  max-width: 620px;
+  margin: 0 auto 2rem;
+  line-height: 1.75;
+}
+
+.emptyActions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
