@@ -1,0 +1,14 @@
+{
+  "title": {
+    "message": "Unity & C# Engineering Blog",
+    "description": "The title for the blog used in SEO"
+  },
+  "description": {
+    "message": "Practical notes on Unity game development, C#, software architecture, and performance optimization.",
+    "description": "The description for the blog used in SEO"
+  },
+  "sidebar.title": {
+    "message": "Recent posts",
+    "description": "The label for the left sidebar"
+  }
+}

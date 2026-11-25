@@ -5,7 +5,7 @@ import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 
 export default function GiscusComments() {
   const {colorMode} = useColorMode();
-  const {siteConfig} = useDocusaurusContext();
+  const {siteConfig, i18n} = useDocusaurusContext();
   const giscusConfig = siteConfig.themeConfig?.giscus;
 
   return (
@@ -22,7 +22,7 @@ export default function GiscusComments() {
         emitMetadata="0"
         inputPosition="bottom"
         theme={colorMode === 'dark' ? 'dark_dimmed' : 'light'}
-        lang="vi"
+        lang={i18n.currentLocale === 'en' ? 'en' : 'vi'}
         loading="lazy"
       />
     </div>

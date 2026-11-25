@@ -26,7 +26,11 @@ const config = {
 
   i18n: {
     defaultLocale: 'vi',
-    locales: ['vi'],
+    locales: ['vi', 'en'],
+    localeConfigs: {
+      vi: {label: 'Tiếng Việt', htmlLang: 'vi'},
+      en: {label: 'English', htmlLang: 'en'},
+    },
   },
 
   // Tùy chọn Umami Analytics (nếu dùng Umami thay cho Google Analytics, chỉ cần bỏ comment dưới đây):
@@ -149,6 +153,10 @@ const config = {
           {to: '/blog', label: 'Blog', position: 'left'},
           {to: '/projects', label: 'Dự án', position: 'left'},
           {to: '/about', label: 'Giới thiệu', position: 'left'},
+          {
+            type: 'localeDropdown',
+            position: 'right',
+          },
           {
             href: 'https://github.com/Manhddm',
             label: 'GitHub',

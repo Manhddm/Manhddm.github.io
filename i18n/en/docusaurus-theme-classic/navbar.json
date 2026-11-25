@@ -1,0 +1,26 @@
+{
+  "title": {
+    "message": "Manhddm",
+    "description": "The title in the navbar"
+  },
+  "logo.alt": {
+    "message": "Dong Duc Manh Logo",
+    "description": "The alt text of navbar logo"
+  },
+  "item.label.Blog": {
+    "message": "Blog",
+    "description": "Navbar item with label Blog"
+  },
+  "item.label.Dự án": {
+    "message": "Projects",
+    "description": "Navbar item with label Projects"
+  },
+  "item.label.Giới thiệu": {
+    "message": "About",
+    "description": "Navbar item with label About"
+  },
+  "item.label.GitHub": {
+    "message": "GitHub",
+    "description": "Navbar item with label GitHub"
+  }
+}

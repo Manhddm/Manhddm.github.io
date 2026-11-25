@@ -2,10 +2,52 @@ import React from 'react';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
 import Link from '@docusaurus/Link';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {PROJECTS} from '@site/src/data/projects';
 import styles from './projects.module.css';
 
-function ProjectCard({project}) {
+const PROJECTS_COPY = {
+  vi: {
+    seoTitle: 'Dự án Game — Đồng Đức Mạnh',
+    seoDesc: 'Tổng hợp các dự án game Unity và công cụ C# của Đồng Đức Mạnh.',
+    pageTitle: 'Dự án nổi bật',
+    problemLabel: 'Ý tưởng & Bài toán',
+    roleLabel: 'Vai trò của mình',
+    metricsLabel: 'Kết quả & Số liệu',
+    playBtn: 'Chơi thử ↗',
+    githubBtn: 'GitHub ↗',
+    videoBtn: 'Video Demo ↗',
+    emptyTitle: 'Các dự án cá nhân đang được chọn lọc để công khai',
+    emptyDescPrefix:
+      'Một số dự án hiện chưa tiện chia sẻ công khai mã nguồn hoặc bản dựng. Trong lúc mình hoàn thiện phần tổng hợp chi tiết, bạn có thể xem thông tin ',
+    emptyDescHighlight: '2 tựa game đã phát hành trên Google Play',
+    emptyDescSuffix:
+      ' trong phần Kinh nghiệm tại trang Giới thiệu (CV), hoặc ghé đọc Blog kỹ thuật nhé.',
+    emptyCvBtn: 'Xem CV & Sản phẩm đã phát hành →',
+    emptyBlogBtn: 'Đọc blog',
+  },
+  en: {
+    seoTitle: 'Game Projects — Dong Duc Manh',
+    seoDesc: 'Unity games and C# tooling case studies by Dong Duc Manh.',
+    pageTitle: 'Game Projects',
+    problemLabel: 'Concept & Problem',
+    roleLabel: 'My Role',
+    metricsLabel: 'Results & Metrics',
+    playBtn: 'Play / Store ↗',
+    githubBtn: 'GitHub ↗',
+    videoBtn: 'Video Demo ↗',
+    emptyTitle: 'Personal projects are being curated for public release',
+    emptyDescPrefix:
+      'Some projects are currently kept private or under active polishing. In the meantime, you can check out ',
+    emptyDescHighlight: '2 shipped Google Play titles',
+    emptyDescSuffix:
+      ' under Work Experience on my About & Resume page, or explore my technical notes.',
+    emptyCvBtn: 'View Resume & Shipped Games →',
+    emptyBlogBtn: 'Read Blog',
+  },
+};
+
+function ProjectCard({project, copy}) {
   return (
     <article className="althruist-card" style={{padding: '1.75rem'}}>
       {project.image && (
@@ -33,13 +75,13 @@ function ProjectCard({project}) {
       <div className={styles.detailGrid}>
         {project.problem && (
           <div>
-            <div className={styles.detailLabel}>Ý tưởng &amp; Bài toán</div>
+            <div className={styles.detailLabel}>{copy.problemLabel}</div>
             <p className={styles.detailText}>{project.problem}</p>
           </div>
         )}
         {project.role && (
           <div>
-            <div className={styles.detailLabel}>Vai trò của mình</div>
+            <div className={styles.detailLabel}>{copy.roleLabel}</div>
             <p className={styles.detailText}>{project.role}</p>
           </div>
         )}
@@ -47,7 +89,7 @@ function ProjectCard({project}) {
 
       {project.metrics?.length > 0 && (
         <div className={styles.metricsBox}>
-          <div className={styles.detailLabel}>Kết quả &amp; Số liệu</div>
+          <div className={styles.detailLabel}>{copy.metricsLabel}</div>
           <ul className={styles.metricsList}>
             {project.metrics.map((item) => (
               <li key={item}>{item}</li>
@@ -74,7 +116,7 @@ function ProjectCard({project}) {
               target="_blank"
               rel="noopener noreferrer"
               className="althruist-btn">
-              Chơi thử ↗
+              {copy.playBtn}
             </a>
           )}
           {project.links.github && (
@@ -83,7 +125,7 @@ function ProjectCard({project}) {
               target="_blank"
               rel="noopener noreferrer"
               className="althruist-btn althruist-btn--outline">
-              GitHub ↗
+              {copy.githubBtn}
             </a>
           )}
           {project.links.video && (
@@ -92,7 +134,7 @@ function ProjectCard({project}) {
               target="_blank"
               rel="noopener noreferrer"
               className="althruist-btn althruist-btn--outline">
-              Video Demo ↗
+              {copy.videoBtn}
             </a>
           )}
         </div>
@@ -102,38 +144,37 @@ function ProjectCard({project}) {
 }
 
 export default function ProjectsPage() {
+  const {i18n} = useDocusaurusContext();
+  const locale = i18n.currentLocale === 'en' ? 'en' : 'vi';
+  const copy = PROJECTS_COPY[locale];
+
   return (
-    <Layout
-      title="Dự án Game — Đồng Đức Mạnh"
-      description="Tổng hợp các dự án game Unity và công cụ C# của Đồng Đức Mạnh.">
+    <Layout title={copy.seoTitle} description={copy.seoDesc}>
       <main className="container margin-vert--xl" style={{maxWidth: '960px'}}>
         <Heading as="h1" className={styles.pageTitle}>
-          Dự án nổi bật
+          {copy.pageTitle}
         </Heading>
 
         {PROJECTS.length > 0 ? (
           <div className={styles.projectsGrid}>
             {PROJECTS.map((project) => (
-              <ProjectCard key={project.id} project={project} />
+              <ProjectCard key={project.id} project={project} copy={copy} />
             ))}
           </div>
         ) : (
           <div className="althruist-card" style={{padding: '3rem 2rem', textAlign: 'center'}}>
-            <p className={styles.emptyTitle}>
-              Các dự án cá nhân đang được chọn lọc để công khai
-            </p>
+            <p className={styles.emptyTitle}>{copy.emptyTitle}</p>
             <p className={styles.emptyDesc}>
-              Một số dự án hiện chưa tiện chia sẻ công khai mã nguồn hoặc bản dựng. Trong
-              lúc mình hoàn thiện phần tổng hợp chi tiết, bạn có thể xem thông tin{' '}
-              <strong>2 tựa game đã phát hành trên Google Play</strong> trong phần Kinh nghiệm
-              tại trang Giới thiệu (CV), hoặc ghé đọc Blog kỹ thuật nhé.
+              {copy.emptyDescPrefix}
+              <strong>{copy.emptyDescHighlight}</strong>
+              {copy.emptyDescSuffix}
             </p>
             <div className={styles.emptyActions}>
               <Link to="/about" className="althruist-btn">
-                Xem CV &amp; Sản phẩm đã phát hành →
+                {copy.emptyCvBtn}
               </Link>
               <Link to="/blog" className="althruist-btn althruist-btn--outline">
-                Đọc blog
+                {copy.emptyBlogBtn}
               </Link>
               <a
                 href="https://github.com/Manhddm"
