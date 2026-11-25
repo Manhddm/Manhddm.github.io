@@ -120,7 +120,7 @@
 
 .heroAvatarCard:hover,
 .heroAvatarCard:active {
-  transform: rotate(-2deg) scale(1.5);
+  transform: rotate(-2deg) scale(1.06);
   border-color: var(--color-secondary);
 }
 

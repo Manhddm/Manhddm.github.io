@@ -7,8 +7,8 @@ import {themes as prismThemes} from 'prism-react-renderer';
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
-  title: 'Manhddm Unity',
-  tagline: 'Mỗi ngày một kiến thức Unity',
+  title: 'Manhddm',
+  tagline: 'Unity & C# Game Developer — Thiết kế kiến trúc dễ mở rộng, tối ưu từng khung hình',
   favicon: 'img/favicon.svg',
 
   future: {
@@ -17,6 +17,7 @@ const config = {
 
   url: 'https://manhddm.github.io',
   baseUrl: '/',
+  trailingSlash: false,
 
   organizationName: 'Manhddm',
   projectName: 'manhddm.github.io',
@@ -115,7 +116,15 @@ const config = {
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
-      image: 'img/social-card.svg',
+      image: 'img/social-card.png',
+      metadata: [
+        {
+          name: 'keywords',
+          content:
+            'Đồng Đức Mạnh, Manhddm, Unity Developer, Unity, C#, Clean Architecture, Dependency Injection, UniTask, Game Development',
+        },
+        {name: 'author', content: 'Đồng Đức Mạnh (Manhddm)'},
+      ],
       colorMode: {
         respectPrefersColorScheme: true,
       },
@@ -131,7 +140,9 @@ const config = {
         title: 'Manhddm',
         logo: {
           alt: 'Đồng Đức Mạnh Logo',
-          src: 'img/avatar.png',
+          src: 'img/avatar.webp',
+          width: 36,
+          height: 36,
         },
         items: [
           {to: '/blog', label: 'Blog', position: 'left'},
@@ -181,7 +192,7 @@ const config = {
               },
               {
                 label: 'Facebook',
-                href: 'https://web.facebook.com/dongducmanhyb',
+                href: 'https://www.facebook.com/dongducmanhyb',
               },
             ],
           },

@@ -15,27 +15,21 @@
   src: url('/fonts/Lexend.woff2') format('woff2');
 }
 
-@font-face {
-  font-family: 'Althite';
-  font-display: swap;
-  src: url('/fonts/Althite.woff2') format('woff2');
-}
-
 :root {
-  /* Biến màu gốc từ althruist/Portfolio (Light Mode) */
+  /* Biến màu gốc từ althruist/Portfolio (Light Mode - tinh chỉnh đạt chuẩn WCAG AA) */
   --color-basic: rgb(255, 255, 255);
-  --color-primary: rgb(69, 123, 214);
+  --color-primary: rgb(37, 99, 205);
   --color-secondary: rgb(255, 166, 1);
   --color-code-text: rgb(20, 15, 7);
   --color-code-title: rgb(18, 27, 85);
   --color-background: rgb(228, 237, 255);
-  --color-card: rgba(255, 255, 255, 0.85);
+  --color-card: rgba(255, 255, 255, 0.88);
   --color-hovercard: rgba(242, 247, 255, 0.96);
   --color-card-outline: rgba(196, 212, 240, 0.9);
-  --color-link: rgb(42, 112, 235);
+  --color-link: rgb(29, 95, 214);
   --color-link-active: rgb(255, 166, 1);
   --color-text: rgb(20, 19, 18);
-  --color-alt-text: rgba(83, 78, 73, 0.75);
+  --color-alt-text: rgb(71, 80, 105);
   --color-title-text: rgb(40, 47, 85);
   --color-shadow: rgba(150, 185, 238, 0.4);
   --color-button-unselected: rgba(211, 211, 211, 0.438);
@@ -47,31 +41,31 @@
 
   /* Đồng bộ sang hệ biến Infima của Docusaurus */
   --ifm-navbar-height: 4.25rem;
-  --ifm-color-primary: #3b76db;
-  --ifm-color-primary-dark: #2865ce;
-  --ifm-color-primary-darker: #255fc2;
-  --ifm-color-primary-darkest: #1f4ea0;
-  --ifm-color-primary-light: #5287e0;
-  --ifm-color-primary-lighter: #5e8fe3;
-  --ifm-color-primary-lightest: #80a7e9;
+  --ifm-color-primary: #2563cd;
+  --ifm-color-primary-dark: #2057b6;
+  --ifm-color-primary-darker: #1e52ac;
+  --ifm-color-primary-darkest: #19448e;
+  --ifm-color-primary-light: #3672d9;
+  --ifm-color-primary-lighter: #417adc;
+  --ifm-color-primary-lightest: #6694e3;
 
   --ifm-background-color: var(--color-background);
   --ifm-background-surface-color: var(--color-card);
   --ifm-font-color-base: var(--color-text);
   --ifm-heading-color: var(--color-title-text);
   --ifm-font-family-base: 'Lexend', 'Rubik', system-ui, -apple-system, sans-serif;
-  --ifm-heading-font-family: 'Lexend', 'Althite', system-ui, -apple-system, sans-serif;
+  --ifm-heading-font-family: 'Lexend', 'Rubik', system-ui, -apple-system, sans-serif;
   --ifm-code-font-size: 95%;
-  --docusaurus-highlighted-code-line-bg: rgba(69, 123, 214, 0.14);
+  --docusaurus-highlighted-code-line-bg: rgba(37, 99, 205, 0.14);
 }
 
 [data-theme='dark'] {
-  /* Biến màu gốc từ althruist/Portfolio (Dark Mode) */
+  /* Biến màu gốc từ althruist/Portfolio (Dark Mode - tinh chỉnh đạt chuẩn WCAG AA) */
   --color-basic: rgb(0, 0, 0);
-  --color-primary: rgb(56, 116, 232);
+  --color-primary: rgb(43, 101, 217);
   --color-secondary: rgb(255, 108, 75);
   --color-background: rgb(17, 25, 41);
-  --color-card: rgba(24, 35, 58, 0.88);
+  --color-card: rgba(24, 35, 58, 0.9);
   --color-hovercard: rgba(30, 44, 72, 0.96);
   --color-code-text: rgb(180, 206, 255);
   --color-code-title: rgb(123, 255, 176);
@@ -79,7 +73,7 @@
   --color-link: rgb(140, 178, 255);
   --color-link-active: rgb(255, 108, 75);
   --color-text: rgb(255, 238, 221);
-  --color-alt-text: rgba(218, 207, 196, 0.75);
+  --color-alt-text: rgba(226, 218, 210, 0.84);
   --color-title-text: rgb(202, 210, 255);
   --color-shadow: rgba(5, 9, 32, 0.55);
   --color-button-unselected: rgba(0, 0, 0, 0.438);
@@ -87,19 +81,19 @@
   --color-button-text-selected: rgb(70, 31, 25);
 
   /* Đồng bộ sang hệ biến Infima của Docusaurus (Dark) */
-  --ifm-color-primary: #6ea2ff;
-  --ifm-color-primary-dark: #4c8cff;
-  --ifm-color-primary-darker: #3b81ff;
-  --ifm-color-primary-darkest: #085fff;
-  --ifm-color-primary-light: #90b8ff;
-  --ifm-color-primary-lighter: #a1c3ff;
-  --ifm-color-primary-lightest: #d4e4ff;
+  --ifm-color-primary: #7aaaff;
+  --ifm-color-primary-dark: #5894ff;
+  --ifm-color-primary-darker: #4789ff;
+  --ifm-color-primary-darkest: #1468ff;
+  --ifm-color-primary-light: #9cc0ff;
+  --ifm-color-primary-lighter: #adcbff;
+  --ifm-color-primary-lightest: #e0ecff;
 
   --ifm-background-color: var(--color-background);
   --ifm-background-surface-color: var(--color-card);
   --ifm-font-color-base: var(--color-text);
   --ifm-heading-color: var(--color-title-text);
-  --docusaurus-highlighted-code-line-bg: rgba(110, 162, 255, 0.16);
+  --docusaurus-highlighted-code-line-bg: rgba(122, 170, 255, 0.16);
 }
 
 /* Nền trang & vùng bôi đen chữ đặc trưng của althruist */
@@ -123,14 +117,13 @@ body {
   color: var(--color-secondary);
 }
 
-/* Navbar nổi dạng viên thuốc kính mờ (Floating Glass Pill Header) */
+/* Navbar nổi dạng viên thuốc kính mờ (Floating Glass Pill Header)
+   Đặt backdrop-filter trên ::before để không tạo containing block làm cắt cụt NavbarMobileSidebar */
 .navbar {
-  background-color: var(--color-card) !important;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--color-card-outline);
+  background: transparent !important;
+  border: none;
   border-radius: 999px;
-  box-shadow: 0 8px 28px var(--color-shadow);
+  box-shadow: none;
   width: min(92%, 1180px);
   margin: 14px auto 0;
   padding: 0.5rem 1.35rem;
@@ -138,12 +131,40 @@ body {
   top: 14px;
   z-index: 1000;
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.25s ease,
-    box-shadow 0.25s ease !important;
+    opacity 0.25s ease !important;
+}
+
+.navbar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--color-card);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--color-card-outline);
+  border-radius: inherit;
+  box-shadow: 0 8px 28px var(--color-shadow);
+}
+
+/* Giữ nguyên vùng hiển thị toàn màn hình cho menu trượt mobile */
+.navbar.navbar-sidebar--show {
+  transform: none !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+.navbar-sidebar {
+  background-color: rgb(245, 249, 255) !important;
+}
+
+[data-theme='dark'] .navbar-sidebar {
+  background-color: rgb(17, 25, 41) !important;
 }
 
 /* Ẩn hoàn toàn cả khoảng cách top: 14px khi cuộn xuống */
-.navbar[class*='navbarHidden'] {
+.navbar[class*='navbarHidden']:not(.navbar-sidebar--show) {
   transform: translate3d(0, calc(-100% - 28px), 0) !important;
   opacity: 0;
   pointer-events: none;
@@ -372,5 +393,16 @@ hr {
   }
   main article {
     padding: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

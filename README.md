@@ -36,4 +36,4 @@ npm run serve
 
 - **GitHub:** [github.com/Manhddm](https://github.com/Manhddm)
 - **LinkedIn:** [Đồng Đức Mạnh](https://www.linkedin.com/in/m%E1%BA%A1nh-%C4%91%E1%BB%93ng-%C4%91%E1%BB%A9c-b2366b330)
-- **Facebook:** [dongducmanhyb](https://web.facebook.com/dongducmanhyb)
+- **Facebook:** [dongducmanhyb](https://www.facebook.com/dongducmanhyb)
