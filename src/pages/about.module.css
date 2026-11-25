@@ -1,0 +1,271 @@
+.pageTitle {
+  text-align: center;
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+  font-weight: 800;
+  margin-bottom: 2rem;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.profileCard {
+  padding: 2.25rem;
+}
+
+.avatarFrame {
+  width: 175px;
+  height: 175px;
+  margin: 0 auto;
+  padding: 10px;
+  border-radius: 28px;
+  background-color: var(--color-card);
+  border: 2px solid var(--color-card-outline);
+  box-shadow: 0 14px 32px var(--color-shadow);
+}
+
+.avatarImg {
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  object-fit: cover;
+  object-position: center 42%;
+  display: block;
+}
+
+.metaBadges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.rolePill {
+  background-color: var(--color-secondary);
+  color: rgb(25, 18, 12);
+  font-size: 0.85rem;
+  font-weight: 800;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+}
+
+.locationPill {
+  background-color: var(--color-background);
+  border: 1px solid var(--color-card-outline);
+  color: var(--color-alt-text);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+}
+
+.leadText {
+  font-size: 1.2rem;
+  line-height: 1.75;
+  margin-bottom: 0.85rem;
+}
+
+.subText {
+  font-size: 1.03rem;
+  line-height: 1.78;
+  color: var(--color-alt-text);
+  margin-bottom: 1.25rem;
+}
+
+.contactBox {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: 14px;
+  background-color: var(--color-background);
+  border: 1px solid var(--color-card-outline);
+  margin-bottom: 1.4rem;
+}
+
+.emailLink {
+  font-weight: 700;
+  color: var(--color-link);
+  word-break: break-all;
+}
+
+.copyBtn {
+  margin-left: auto;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid var(--color-card-outline);
+  background-color: var(--color-card);
+  color: var(--color-title-text);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.copyBtn:hover {
+  border-color: var(--color-secondary);
+  background-color: var(--color-secondary);
+  color: rgb(25, 18, 12);
+}
+
+.actionRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.sectionCard {
+  padding: 2rem 2.25rem;
+}
+
+.sectionHeading {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 1.25rem;
+}
+
+.expHeader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.companyName {
+  font-size: 1.22rem;
+  font-weight: 800;
+  color: var(--color-title-text);
+}
+
+.periodBadge {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-alt-text);
+}
+
+.productGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.productBox {
+  background-color: var(--color-background);
+  border: 1px solid var(--color-card-outline);
+  border-radius: 16px;
+  padding: 1.25rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.productTitle {
+  font-size: 1.12rem;
+  font-weight: 800;
+  margin-bottom: 0.75rem;
+  color: var(--color-title-text);
+}
+
+.bulletList {
+  margin: 0 0 1rem;
+  padding-left: 1.2rem;
+  line-height: 1.68;
+}
+
+.storeLink {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--color-link);
+}
+
+.twoColGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.75rem;
+}
+
+.eduSchool {
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--color-title-text);
+  margin-bottom: 0.35rem;
+}
+
+.eduMeta {
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.eduGpa {
+  color: var(--color-alt-text);
+  font-weight: 700;
+  margin-bottom: 0;
+}
+
+.awardList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.awardItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px dashed var(--color-card-outline);
+}
+
+.awardItem:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.awardYear {
+  font-weight: 800;
+  font-size: 0.88rem;
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.skillsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+
+.skillGroupBox {
+  background-color: var(--color-background);
+  border: 1px solid var(--color-card-outline);
+  border-radius: 16px;
+  padding: 1.2rem;
+}
+
+.skillGroupTitle {
+  font-size: 1.05rem;
+  font-weight: 800;
+  margin-bottom: 0.75rem;
+  color: var(--color-title-text);
+}
+
+.skillBadges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+@media screen and (max-width: 768px) {
+  .profileCard,
+  .sectionCard {
+    padding: 1.4rem;
+  }
+}
