@@ -1,8 +1,13 @@
 ---
 slug: dependency-injection-trong-unity
-title: "Dependency Injection trong Unity: viết code dễ thay, dễ test"
+title: "Dependency Injection trong Unity: Viết code dễ thay, dễ test"
+description: "Hiểu đúng Dependency Injection trong Unity không cần framework: tách phụ thuộc khỏi Singleton, inject cho MonoBehaviour và C# thuần, xử lý Instantiate và viết Unit Test."
+keywords: [unity, dependency injection, clean architecture, composition root, gameinstaller, unit test unity, csharp]
+image: /img/og/dependency-injection-trong-unity.png
 authors: [Manhddm]
-tags: [unity, csharp, architecture, dependency-injection]
+tags: [unity, csharp, architecture, dependency-injection, testing]
+series: "Kiến trúc Unity thực chiến"
+seriesOrder: 1
 ---
 
 Nếu code của bạn đầy `AudioManager.Instance`, `GameManager.Instance` và `FindAnyObjectByType<...>()`, bài này dành cho bạn. Chúng ta sẽ tìm hiểu Dependency Injection (DI) là gì, vì sao nó giúp dự án Unity dễ bảo trì hơn, và cách áp dụng **không cần framework nào**.
@@ -33,7 +38,7 @@ class cụ thể `AudioManager` và cơ chế truy cập Singleton. Hệ quả:
 
 - **Hidden dependency:** nhìn vào Inspector hay class signature, không ai biết `PlayerHealth` cần một audio service. Chỉ khi đọc từng dòng code mới phát hiện ra.
 - **Khó test:** muốn test `TakeDamage` thì phải có một `AudioManager` thật trong scene.
-- **Khó thay đổi:** nếu chỉ thay implementation bên trong `AudioManager` thì caller không cần sửa. Nhưng nếu thay hẳn `AudioManager` bằng một service khác, mọi nơi gọi `AudioManager.Instance` đều phải biết và thay đổi theo.
+- **Khó tráo đổi theo ngữ cảnh:** nếu muốn dùng `AudioSource` nhẹ trên Mobile, FMOD trên PC, hay tắt hẳn âm thanh khi chạy giả lập tự động, bạn không thể hoán đổi linh hoạt khi mọi class đều gọi cứng `AudioManager.Instance`.
 
 ## 2. Dependency Injection là gì?
 
@@ -66,7 +71,10 @@ public class AudioService : MonoBehaviour, IAudioService
 
     public void PlaySfx(string id)
     {
-        if (id == "hit") source.PlayOneShot(hitClip);
+        if (id == "hit" && source != null && hitClip != null)
+        {
+            source.PlayOneShot(hitClip);
+        }
     }
 }
 ```
@@ -97,12 +105,20 @@ public class PlayerHealth : MonoBehaviour
         _hp = maxHp;
     }
 
+    private void Start()
+    {
+        if (_audio == null)
+        {
+            Debug.LogError($"{nameof(PlayerHealth)}: chưa được gọi Construct()!", this);
+        }
+    }
+
     public void TakeDamage(int amount)
     {
         if (amount <= 0) return; // sát thương âm không được phép hồi máu
 
         _hp = Mathf.Max(_hp - amount, 0);
-        _audio.PlaySfx("hit");
+        _audio?.PlaySfx("hit");
     }
 }
 ```
@@ -157,11 +173,14 @@ player.Construct(audioService);         // quá muộn nếu Awake/OnEnable cầ
 `Start` thì chạy sau, nên dùng dependency từ `Start` trở đi là an toàn. Nếu bắt buộc phải dùng trong `Awake`/`OnEnable`, hãy tạo object dưới một parent đang tắt, inject, rồi mới đưa nó ra:
 
 ```csharp
-// inactiveRoot là một GameObject đang SetActive(false)
-var player = Instantiate(playerPrefab, inactiveRoot); // chưa active → Awake/OnEnable chưa chạy
+// inactiveRoot là một GameObject đang SetActive(false), đặt tại Vector3.zero và scale = Vector3.one
+// (lưu ý asset playerPrefab gốc đang được bật sẵn activeSelf == true)
+var player = Instantiate(playerPrefab, spawnPos, spawnRot, inactiveRoot); // chưa active → Awake/OnEnable chưa chạy
 player.Construct(audioService);
-player.transform.SetParent(null);                     // active trong scene → Awake/OnEnable chạy, _audio đã có
+player.transform.SetParent(null); // active trong scene → Awake/OnEnable chạy, _audio đã có
 ```
+
+Cách dùng `inactiveRoot` này an toàn hơn hẳn việc tắt trực tiếp `playerPrefab.gameObject.SetActive(false)` trước khi gọi `Instantiate`, vì thao tác trực tiếp lên prefab asset có thể làm thay đổi dữ liệu gốc trong Editor.
 
 ## 6. Với class C# thuần: constructor injection
 
@@ -231,6 +250,8 @@ public class DamageCalculatorTests
 
 Không cần mở scene, không cần nhấn Play, không phụ thuộc vào may rủi. Test chạy rất nhanh vì không cần khởi tạo scene, GameObject hay chạy gameplay.
 
+*(Lưu ý nhỏ: `Assert.AreEqual` là cú pháp classic chạy gọn trên Unity Test Framework 1.x / NUnit 3.5; nếu dự án dùng Unity Test Framework 2.x hoặc NUnit mới hơn, bạn có thể dùng `Assert.That(calc.Calculate(...), Is.EqualTo(...))` tương đương.)*
+
 ## 8. Những lỗi thường gặp
 
 - **Lạm dụng interface:** không phải class nào cũng cần interface. Chỉ tạo khi bạn thực sự cần thay thế (test, đổi implementation).
@@ -251,6 +272,8 @@ Lời khuyên: hãy hiểu cách làm thủ công trước. Khi đã nắm đư�
 - Class C# thuần → constructor injection.
 - Gom việc lắp ráp vào một **Composition Root**.
 - Lợi ích lớn nhất: code dễ thay đổi và **test được**.
+
+> **Đọc tiếp phần 2:** Khi các service như `ISceneLoader` hay `ISaveService` đã được tách gọn qua interface, làm thế nào để thiết kế những hàm chờ bất đồng bộ vừa trả về được dữ liệu trực tiếp vừa dễ hủy an toàn mà không vướng `IEnumerator` của Coroutine? Xem tiếp bài **[Tạm biệt Coroutine: Làm quen với UniTask trong Unity](/blog/unitask-coroutine)**.
 
 ## Tham khảo
 

@@ -1,8 +1,13 @@
 ---
 slug: unitask-coroutine
 title: "Tạm biệt Coroutine: Làm quen với UniTask trong Unity"
-authors: [ Manhddm ]
-tags: [ unity, csharp, architecture, unitask ]
+description: "Vì sao Coroutine và .NET Task bộc lộ giới hạn trong Unity? Hướng dẫn thực chiến UniTask từ cú pháp cơ bản đến CancellationToken, PlayerLoopTiming và Object Pool."
+keywords: [unitask, unity coroutine, async await unity, cancellationtoken, playerlooptiming, zero allocation unity]
+image: /img/og/unitask-coroutine.png
+authors: [Manhddm]
+tags: [unity, csharp, architecture, unitask, performance]
+series: "Kiến trúc Unity thực chiến"
+seriesOrder: 2
 ---
 
 Trong quá trình làm game với Unity, rất nhiều việc không diễn ra ngay trong một frame: chờ hiệu ứng nổ xong, chờ tải màn
@@ -87,6 +92,9 @@ public class GameInitializer : MonoBehaviour
         Debug.Log("Gameplay initialized!");
     }
 }
+
+public class LevelData { }
+public class PlayerProfile { }
 ```
 
 Giờ hãy xem cùng bài toán đó khi viết bằng **UniTask**:
@@ -139,6 +147,9 @@ public class GameInitializer : MonoBehaviour
         Debug.Log("Gameplay initialized!");
     }
 }
+
+public class LevelData { }
+public class PlayerProfile { }
 ```
 
 Toàn bộ biến cờ `_levelLoaded`, `_profileLoaded` và các hàm callback biến mất. Đặt hai đoạn code cạnh nhau, ta thấy rõ 3
@@ -147,11 +158,13 @@ giới hạn thực sự của Coroutine:
 - **Không trả về dữ liệu trực tiếp:** Vì `IEnumerator` đã bị trưng dụng cho cơ chế `yield` từng bước của Unity, bạn
   không thể viết `LevelData data = yield return LoadLevel();` mà buộc phải vòng qua callback hoặc biến toàn cục trong
   class.
-- **Không dùng được `try/catch` bao quanh `yield`:** C# cấm đặt `yield return` bên trong khối `try-catch`. Nếu bước tải
+- **Không bắt được lỗi bằng `try/catch` quanh `yield`:** C# cho phép đặt `yield return` trong `try-finally` để dọn dẹp,
+  nhưng cấm hoàn toàn việc đặt `yield return` trong khối `try` có đi kèm `catch` (lỗi biên dịch `CS1626`). Nếu bước tải
   màn chơi bị lỗi giữa chừng, bạn không thể bắt lỗi tập trung ở hàm cha một cách tự nhiên như code đồng bộ.
-- **Phát sinh rác bộ nhớ (GC allocation):** Mỗi lần gọi `StartCoroutine` hay `new WaitForSeconds(...)` (nếu không tạo
-  sẵn để dùng lại) đều cấp phát object mới trên heap. Làm việc này lặp đi lặp lại trong gameplay sẽ tích tụ rác cho
-  Garbage Collector.
+- **Phát sinh rác bộ nhớ (GC allocation):** Mỗi lần khởi chạy Coroutine, C# phải cấp phát đối tượng state machine
+  (`IEnumerator`) và bản thân lệnh `StartCoroutine` của Unity lại cấp phát thêm đối tượng `Coroutine` trên heap — chưa
+  kể các lệnh `new WaitForSeconds(...)` nếu không được cache sẵn để tái sử dụng. Làm việc này lặp đi lặp lại trong
+  gameplay sẽ tích tụ rác cho Garbage Collector.
 
 ## 2. Vì sao không dùng luôn `Task` của .NET?
 
@@ -172,8 +185,8 @@ Khi bạn dùng `Task` chuẩn của .NET trong Unity:
   sang background thread. Thực tế, Unity gắn sẵn một `UnitySynchronizationContext` trên main thread: khi bạn `await` một
   `Task` từ main thread, sau khi chờ xong, `SynchronizationContext` sẽ tự động đưa phần code tiếp theo quay về lại main
   thread. Code chỉ thực sự nhảy sang luồng khác khi bạn chủ động dùng `Task.Run`, gắn `ConfigureAwait(false)` hoặc gọi
-  từ ngoài context. Tuy nhiên, việc bắt giữ và chuyển tiếp qua `SynchronizationContext` như vậy vẫn tốn chi phí phụ (
-  overhead), và các API hẹn giờ/luồng của `Task` (như `Task.Delay`) vốn dựa vào bộ đếm thời gian hệ thống cùng
+  từ ngoài context. Tuy nhiên, việc bắt giữ và chuyển tiếp qua `SynchronizationContext` như vậy vẫn tốn chi phí phụ
+  (overhead), và các API hẹn giờ/luồng của `Task` (như `Task.Delay`) vốn dựa vào bộ đếm thời gian hệ thống cùng
   `ThreadPool` của .NET — thứ bị hạn chế trên nền tảng đơn luồng như **WebGL** và cũng không hiểu khái niệm
   `Time.timeScale` hay từng pha `Update`/`FixedUpdate` của Unity. UniTask bỏ qua trung gian này và móc trực tiếp vào
   `PlayerLoop` của Unity.
@@ -203,7 +216,7 @@ Khi viết hàm bất đồng bộ với UniTask, bạn chỉ cần chọn 1 tro
 
 > **Tại sao nên tránh `async void` và dùng `.Forget()`?**
 > Trong Unity, nếu có lỗi văng ra trong một hàm `async void`, lỗi đó không bị "nuốt mất" mà vẫn được đẩy về
-`UnitySynchronizationContext` và in ra Console. Tuy nhiên, `async void` vẫn phải đi qua `SynchronizationContext` (tốn
+> `UnitySynchronizationContext` và in ra Console. Tuy nhiên, `async void` vẫn phải đi qua `SynchronizationContext` (tốn
 > cấp phát bộ nhớ), người gọi không có cách nào theo dõi tiến độ của nó, và nó nằm ngoài hệ thống quản lý của UniTask. Vì
 > vậy, hãy dùng `async UniTaskVoid` (hoặc `async UniTask`) kèm theo `.Forget()` ở nơi gọi.
 >
@@ -218,16 +231,16 @@ Nếu bạn đã quen tay với Coroutine, bảng dưới đây là cách dịch
 
 | Coroutine                                           | UniTask                                                                                       | Ghi chú                                                                                                         |
 |-----------------------------------------------------|-----------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------|
-| `yield return null;`                                | `await UniTask.NextFrame(token);`                                                             | Đảm bảo luôn sang frame kế tiếp                                                                                 |
-| `yield return null;` *(linh hoạt pha)*              | `await UniTask.Yield(token);`                                                                 | Quay lại ở pha `Update` kế tiếp (nếu gọi trước `Update` trong cùng frame thì chạy ngay ở `Update` của frame đó) |
+| `yield return null;`                                | `await UniTask.NextFrame(token);`                                                             | Tương đương sát nhất: luôn đảm bảo chuyển sang frame kế tiếp                                                    |
+| `yield return null;` *(chờ theo pha)*               | `await UniTask.Yield(token);`                                                                 | Quay lại ở pha `Update` kế tiếp (nếu gọi trước `Update` trong cùng frame thì chạy ngay ở `Update` của frame đó) |
 | `yield return new WaitForSeconds(2f);`              | `await UniTask.Delay(TimeSpan.FromSeconds(2), cancellationToken: token);`                     | Tính theo thời gian trong game (bị ảnh hưởng bởi `Time.timeScale`)                                              |
 | `yield return new WaitForSecondsRealtime(2f);`      | `await UniTask.Delay(TimeSpan.FromSeconds(2), DelayType.Realtime, cancellationToken: token);` | Tính theo đồng hồ thực, bỏ qua `Time.timeScale`                                                                 |
 | `yield return new WaitForFixedUpdate();`            | `await UniTask.WaitForFixedUpdate(token);`                                                    | Chờ tới nhịp `FixedUpdate` tiếp theo                                                                            |
 | `yield return new WaitUntil(() => isReady);`        | `await UniTask.WaitUntil(() => isReady, cancellationToken: token);`                           | Kiểm tra điều kiện mỗi frame giống hệt `WaitUntil`                                                              |
-| `yield return SceneManager.LoadSceneAsync("Game");` | `await SceneManager.LoadSceneAsync("Game").ToUniTask(cancellationToken: token);`              | Có thể truyền thêm `progress` để cập nhật thanh loading                                                         |
+| `yield return SceneManager.LoadSceneAsync("Game");` | `await SceneManager.LoadSceneAsync("Game").ToUniTask(cancellationToken: token);`              | Có thể truyền thêm `progress` để cập nhật thanh loading *(lưu ý: `token` chỉ hủy việc `await` phía C#, Unity không hủy ngang tiến trình nạp Scene đang chạy dở)* |
 
 Ngoài `UniTask.WhenAll` (đợi tất cả cùng xong), bạn sẽ rất hay dùng **`UniTask.WhenAny`** (chỉ cần **một** nhánh xong
-trước là đi tiếp). Ví dụ kinh điển: phát đoạn cutscene mở đầu, nhưng cho phép người chơi bấm nút Skip bất cứ lúc nào:
+trước là đi tiếp). Ví dụ kinh điển: phát đoạn cutscene mở đầu, nhưng cho phép người chơi bấm nút Skip (`UnityEngine.UI.Button`) bất cứ lúc nào:
 
 ```csharp
 private async UniTask PlayCutsceneWithSkipAsync(CancellationToken outerToken)
@@ -251,7 +264,7 @@ private async UniTask PlayCutsceneWithSkipAsync(CancellationToken outerToken)
 
 > **Cạm bẫy dễ sót:** `UniTask.WhenAny` giống như cuộc đua 2 người — ngay khi người thứ nhất chạm đích là trọng tài công
 > bố kết quả, nhưng **người thứ hai vẫn tiếp tục chạy** nếu không ai bảo dừng. Nhờ tạo `linkedCts` và gọi
-`linkedCts.Cancel()` ngay sau `WhenAny`, nếu người chơi bấm Skip ở giây thứ 1 thì tác vụ `PlayCutsceneAsync` sẽ dừng
+> `linkedCts.Cancel()` ngay sau `WhenAny`, nếu người chơi bấm Skip ở giây thứ 1 thì tác vụ `PlayCutsceneAsync` sẽ dừng
 > ngay lập tức thay vì chạy ngầm hết đoạn cutscene.
 
 ## 5. Sợi dây an toàn: Quản lý vòng đời với `CancellationToken`
@@ -263,8 +276,8 @@ tắt (`gameObject.SetActive(false)`), Unity sẽ tự động cắt toàn bộ 
 component bằng `enabled = false` mà `GameObject` vẫn đang bật thì Coroutine vẫn chạy bình thường)*.
 
 Còn **UniTask** thì khác: nó chỉ là một tác vụ đăng ký vào `PlayerLoop`. Nó hoàn toàn không biết `GameObject` của bạn
-còn sống hay đã bị `Destroy`. Nếu nhân vật đang chờ 2 giây để tung đòn mà bị quái đánh chết ở giây thứ 1 (
-`Destroy(gameObject)`), đến giây thứ 2 hàm `async` vẫn tỉnh dậy, cố truy cập vào `transform.position` của cái xác đã
+còn sống hay đã bị `Destroy`. Nếu nhân vật đang chờ 2 giây để tung đòn mà bị quái đánh chết ở giây thứ 1
+(`Destroy(gameObject)`), đến giây thứ 2 hàm `async` vẫn tỉnh dậy, cố truy cập vào `transform.position` của cái xác đã
 biến mất và ném thẳng lỗi `MissingReferenceException`.
 
 Để khắc phục, ta dùng **`CancellationToken`** — hãy hình dung nó như một "sợi dây báo hủy" nối giữa `GameObject` và tác
@@ -344,6 +357,17 @@ public class HitFlash : MonoBehaviour
         _flashCts.Cancel();
         _flashCts.Dispose();
         _flashCts = null;
+
+        // Trả màu gốc ngay khi hủy chủ động để không bị kẹt màu đỏ khi cất vào Object Pool
+        if (spriteRenderer != null)
+        {
+            spriteRenderer.color = _originalColor;
+        }
+    }
+
+    private void OnDisable()
+    {
+        CancelFlash();
     }
 
     private void OnDestroy()
@@ -370,8 +394,8 @@ animation và tính toán vị trí sau cùng như camera (`LateUpdate`).
 Hầu hết các lệnh chờ của UniTask (`Yield`, `Delay`, `WaitUntil`) mặc định đánh thức code của bạn dậy ở pha `Update`.
 Nhưng bạn hoàn toàn có thể chỉ định một pha khác thông qua `PlayerLoopTiming`.
 
-Ví dụ: bạn muốn tạo một vùng gió thổi đẩy lùi nhân vật liên tục trong `1.5` giây. Vì lực đẩy liên tục (
-`ForceMode.Force`) cần được cộng dồn đều đặn theo từng bước tính vật lý (`FixedUpdate`) chứ không phải theo từng frame
+Ví dụ: bạn muốn tạo một vùng gió thổi đẩy lùi nhân vật liên tục trong `1.5` giây. Vì lực đẩy liên tục
+(`ForceMode.Force`) cần được cộng dồn đều đặn theo từng bước tính vật lý (`FixedUpdate`) chứ không phải theo từng frame
 hình ảnh (`Update`), ta cho vòng lặp chạy theo nhịp `FixedUpdate`:
 
 ```csharp
@@ -383,6 +407,7 @@ private async UniTask ApplyWindZoneAsync(Rigidbody rb, Vector3 windForce, Cancel
     {
         // Chờ tới đúng nhịp FixedUpdate tiếp theo
         await UniTask.WaitForFixedUpdate(token);
+        if (rb == null) break;
 
         rb.AddForce(windForce, ForceMode.Force);
         elapsed += Time.fixedDeltaTime;

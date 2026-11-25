@@ -22,3 +22,18 @@ unitask:
   label: UniTask
   permalink: /unitask
   description: Sử dụng UniTask trong Unity để xử lý bất đồng bộ
+
+performance:
+  label: Tối ưu hiệu năng
+  permalink: /performance
+  description: Tối ưu bộ nhớ, GC Allocation và tốc độ khung hình trong Unity
+
+testing:
+  label: Unit Testing
+  permalink: /testing
+  description: Kiểm thử tự động với Unity Test Framework và NUnit
+
+design-patterns:
+  label: Design Patterns
+  permalink: /design-patterns
+  description: Các mẫu thiết kế phần mềm ứng dụng thực tế trong phát triển game
