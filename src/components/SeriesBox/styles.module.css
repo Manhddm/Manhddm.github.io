@@ -1,0 +1,62 @@
+.seriesBox {
+  padding: 1.4rem 1.6rem;
+}
+
+.seriesHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.9rem;
+}
+
+.seriesLabel {
+  background-color: var(--color-secondary);
+  color: rgb(25, 18, 12);
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 0.22rem 0.65rem;
+  border-radius: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.seriesTitle {
+  font-size: 1.08rem;
+  color: var(--color-title-text);
+}
+
+.seriesList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.seriesItem,
+.seriesItemCurrent {
+  padding: 0.5rem 0.75rem;
+  border-radius: 10px;
+  line-height: 1.5;
+}
+
+.seriesItemCurrent {
+  background-color: var(--color-background);
+  border: 1px solid var(--color-primary);
+}
+
+.partNum {
+  font-weight: 800;
+  color: var(--color-alt-text);
+}
+
+.currentTitle {
+  font-weight: 700;
+  color: var(--color-title-text);
+}
+
+.seriesLink {
+  font-weight: 700;
+}

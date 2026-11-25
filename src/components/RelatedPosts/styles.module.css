@@ -1,0 +1,44 @@
+.relatedBox {
+  padding: 1.5rem 1.6rem;
+}
+
+.heading {
+  font-size: 1.2rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.itemCard {
+  display: block;
+  padding: 1rem 1.15rem;
+  border-radius: 14px;
+  background-color: var(--color-background);
+  border: 1px solid var(--color-card-outline);
+  text-decoration: none !important;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.itemCard:hover {
+  border-color: var(--color-secondary);
+  transform: translateY(-2px);
+}
+
+.meta {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-alt-text);
+  margin-bottom: 0.35rem;
+}
+
+.title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--color-title-text);
+  line-height: 1.4;
+}

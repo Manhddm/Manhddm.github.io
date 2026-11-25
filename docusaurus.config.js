@@ -103,7 +103,7 @@ const config = {
       /** @type {import("@easyops-cn/docusaurus-search-local").PluginOptions} */
       ({
         hashed: true,
-        language: ['en'],
+        language: ['vi', 'en'],
         indexDocs: false,
         indexBlog: true,
         indexPages: true,
@@ -177,6 +177,10 @@ const config = {
               {
                 label: 'Giới thiệu (CV)',
                 to: '/about',
+              },
+              {
+                label: 'RSS Feed',
+                href: 'pathname:///blog/rss.xml',
               },
             ],
           },

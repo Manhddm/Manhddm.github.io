@@ -202,6 +202,20 @@ body {
   transform: scale(0.95);
 }
 
+/* Tinh chỉnh ô tìm kiếm trên Floating Pill Navbar */
+.navbar__search-input {
+  border-radius: 999px !important;
+  border: 1px solid var(--color-card-outline) !important;
+  background-color: var(--color-background) !important;
+  color: var(--color-text) !important;
+}
+
+@media screen and (max-width: 996px) {
+  .navbar__search-input {
+    max-width: 9.5rem;
+  }
+}
+
 /* Căn chỉnh Sidebar trái & Mục lục (TOC) phải không bị đè bởi Floating Navbar */
 div[class^='tableOfContents_'],
 aside[class^='sidebar_'] {

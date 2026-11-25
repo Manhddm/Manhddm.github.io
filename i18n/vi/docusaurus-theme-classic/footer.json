@@ -1,0 +1,46 @@
+{
+  "link.title.Khám phá": {
+    "message": "Khám phá",
+    "description": "The title of the footer links column with title=Khám phá in the footer"
+  },
+  "link.title.Kết nối": {
+    "message": "Kết nối",
+    "description": "The title of the footer links column with title=Kết nối in the footer"
+  },
+  "link.item.label.Trang chủ": {
+    "message": "Trang chủ",
+    "description": "The label of footer link with label=Trang chủ linking to /"
+  },
+  "link.item.label.Blog kỹ thuật": {
+    "message": "Blog kỹ thuật",
+    "description": "The label of footer link with label=Blog kỹ thuật linking to /blog"
+  },
+  "link.item.label.Dự án Game (Portfolio)": {
+    "message": "Dự án Game (Portfolio)",
+    "description": "The label of footer link with label=Dự án Game (Portfolio) linking to /projects"
+  },
+  "link.item.label.Giới thiệu (CV)": {
+    "message": "Giới thiệu (CV)",
+    "description": "The label of footer link with label=Giới thiệu (CV) linking to /about"
+  },
+  "link.item.label.RSS Feed": {
+    "message": "RSS Feed",
+    "description": "The label of footer link with label=RSS Feed linking to pathname:///blog/rss.xml"
+  },
+  "link.item.label.GitHub": {
+    "message": "GitHub",
+    "description": "The label of footer link with label=GitHub linking to https://github.com/Manhddm"
+  },
+  "link.item.label.LinkedIn": {
+    "message": "LinkedIn",
+    "description": "The label of footer link with label=LinkedIn linking to https://www.linkedin.com/in/m%E1%BA%A1nh-%C4%91%E1%BB%93ng-%C4%91%E1%BB%A9c-b2366b330"
+  },
+  "link.item.label.Facebook": {
+    "message": "Facebook",
+    "description": "The label of footer link with label=Facebook linking to https://www.facebook.com/dongducmanhyb"
+  },
+  "copyright": {
+    "message": "Copyright © 2026 Đồng Đức Mạnh (Manhddm). Built with Docusaurus.",
+    "description": "The footer copyright"
+  }
+}
