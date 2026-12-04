@@ -46,7 +46,7 @@ export default function RelatedPosts() {
         {related.map((post) => {
           const formattedDate = new Date(post.date).toLocaleDateString(
             isEn ? 'en-US' : 'vi-VN',
-            {day: '2-digit', month: '2-digit', year: 'numeric'},
+            {day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC'},
           );
           const minutes = post.readingTime
             ? Math.max(1, Math.round(post.readingTime))

@@ -17,7 +17,7 @@
 .itemCard {
   display: block;
   padding: 1rem 1.15rem;
-  border-radius: 14px;
+  border-radius: 10px;
   background-color: var(--color-background);
   border: 1px solid var(--color-card-outline);
   text-decoration: none !important;
@@ -25,7 +25,7 @@
 }
 
 .itemCard:hover {
-  border-color: var(--color-secondary);
+  border-color: var(--color-primary);
   transform: translateY(-2px);
 }
 

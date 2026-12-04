@@ -22,7 +22,7 @@ const HOME_COPY = {
     introMiddle: ' và ',
     introAfter:
       ', đồng thời ghi chép lại những kiến thức thực tế về kiến trúc game (Clean Architecture, DI), thuật toán và tối ưu hiệu năng.',
-    ctaProjects: 'Dự án game →',
+    ctaProjects: 'Dự án game ↗',
     ctaBlog: 'Đọc blog',
     ctaAbout: 'Giới thiệu & CV',
     featuredTitle: 'Dự án nổi bật',
@@ -34,8 +34,8 @@ const HOME_COPY = {
     recentSubtitle:
       'Ghi chép kỹ thuật, Design Patterns và kinh nghiệm làm việc với Unity',
     newestBadge: 'Mới nhất',
-    readMore: 'Đọc chi tiết',
-    viewAllPosts: 'Xem tất cả bài viết →',
+    readMore: 'Đọc chi tiết ↗',
+    viewAllPosts: 'Xem tất cả bài viết ↗',
     readUnit: 'phút đọc',
   },
   en: {
@@ -50,7 +50,7 @@ const HOME_COPY = {
     introMiddle: ' and ',
     introAfter:
       ', and write practical notes on game architecture (Clean Architecture, DI), algorithms, and performance optimization.',
-    ctaProjects: 'Game Projects →',
+    ctaProjects: 'Game Projects ↗',
     ctaBlog: 'Read Blog',
     ctaAbout: 'About & Resume',
     featuredTitle: 'Featured Projects',
@@ -62,8 +62,8 @@ const HOME_COPY = {
     recentSubtitle:
       'Engineering notes, Design Patterns, and practical Unity lessons (in Vietnamese)',
     newestBadge: 'Latest',
-    readMore: 'Read Article',
-    viewAllPosts: 'Browse All Posts →',
+    readMore: 'Read Article ↗',
+    viewAllPosts: 'Browse All Posts ↗',
     readUnit: 'min read',
   },
 };
@@ -87,6 +87,7 @@ function useRecentBlogPosts(limit = 6, locale = 'vi', readUnit = 'phút đọc')
             day: '2-digit',
             month: '2-digit',
             year: 'numeric',
+            timeZone: 'UTC',
           },
         ),
         readingLabel: formatReadingTime(post.readingTime, readUnit),
@@ -106,7 +107,7 @@ function HeroSection({copy}) {
         <div className={styles.heroTextCol}>
           <Heading as="h1" className={styles.greetingTitle}>
             {copy.greetingPrefix}
-            <span className={styles.highlightName}>{copy.name}</span>!
+            <span className={styles.highlightName}>{copy.name}</span>.
           </Heading>
           <p className={styles.headline}>{copy.headline}</p>
           <p className={styles.intro}>
@@ -134,21 +135,22 @@ function HeroSection({copy}) {
         </div>
 
         <div className={styles.heroAvatarWrap}>
+          <div className={styles.heroAvatarGlow} />
           <div className={styles.heroAvatarCard}>
             <div className={styles.heroAvatarInner}>
               <img
                 src={pixelAvatarSrc}
-                alt="Đồng Đức Mạnh (Pixel Avatar)"
-                width={216}
-                height={216}
+                alt={`${copy.name} (Pixel Avatar)`}
+                width={236}
+                height={236}
                 decoding="async"
                 className={clsx(styles.heroAvatar, styles.heroAvatarPixel)}
               />
               <img
                 src={realAvatarSrc}
-                alt="Đồng Đức Mạnh"
-                width={216}
-                height={216}
+                alt={copy.name}
+                width={236}
+                height={236}
                 decoding="async"
                 className={clsx(styles.heroAvatar, styles.heroAvatarReal)}
               />

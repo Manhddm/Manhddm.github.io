@@ -16,38 +16,32 @@
 }
 
 :root {
-  /* Biến màu gốc từ althruist/Portfolio (Light Mode - tinh chỉnh đạt chuẩn WCAG AA) */
-  --color-basic: rgb(255, 255, 255);
-  --color-primary: rgb(37, 99, 205);
-  --color-secondary: rgb(255, 166, 1);
-  --color-code-text: rgb(20, 15, 7);
-  --color-code-title: rgb(18, 27, 85);
-  --color-background: rgb(228, 237, 255);
-  --color-card: rgba(255, 255, 255, 0.88);
-  --color-hovercard: rgba(242, 247, 255, 0.96);
-  --color-card-outline: rgba(196, 212, 240, 0.9);
-  --color-link: rgb(29, 95, 214);
-  --color-link-active: rgb(255, 166, 1);
-  --color-text: rgb(20, 19, 18);
-  --color-alt-text: rgb(71, 80, 105);
-  --color-title-text: rgb(40, 47, 85);
-  --color-shadow: rgba(150, 185, 238, 0.4);
-  --color-button-unselected: rgba(211, 211, 211, 0.438);
-  --color-button-hover-selectable: rgba(218, 189, 146, 0.438);
-  --color-button-text-selected: rgb(83, 53, 28);
+  /* 60-30-10 Light Mode: 60% #F8FAFC, 30% #329DD2, 10% #EB2F33 */
+  --color-primary: #329dd2;
+  --color-secondary: #eb2f33;
+  --color-secondary-hover: #cf2024;
+  --color-on-secondary: #ffffff;
+  --color-background: #f8fafc;
+  --color-card: #ffffff;
+  --color-card-outline: rgba(50, 157, 210, 0.22);
+  --color-link: #1c7fb0;
+  --color-text: #0f172a;
+  --color-alt-text: #475569;
+  --color-title-text: #081829;
+  --color-shadow: rgba(8, 24, 41, 0.06);
 
-  --radius-card: 20px;
-  --padding-card: 20px;
+  --radius-card: 12px;
+  --padding-card: 22px;
 
   /* Đồng bộ sang hệ biến Infima của Docusaurus */
-  --ifm-navbar-height: 4.25rem;
-  --ifm-color-primary: #2563cd;
-  --ifm-color-primary-dark: #2057b6;
-  --ifm-color-primary-darker: #1e52ac;
-  --ifm-color-primary-darkest: #19448e;
-  --ifm-color-primary-light: #3672d9;
-  --ifm-color-primary-lighter: #417adc;
-  --ifm-color-primary-lightest: #6694e3;
+  --ifm-navbar-height: 4rem;
+  --ifm-color-primary: #329dd2;
+  --ifm-color-primary-dark: #278ec1;
+  --ifm-color-primary-darker: #2586b6;
+  --ifm-color-primary-darkest: #1e6e96;
+  --ifm-color-primary-light: #49a8d7;
+  --ifm-color-primary-lighter: #54add9;
+  --ifm-color-primary-lightest: #77bee2;
 
   --ifm-background-color: var(--color-background);
   --ifm-background-surface-color: var(--color-card);
@@ -56,44 +50,38 @@
   --ifm-font-family-base: 'Lexend', 'Rubik', system-ui, -apple-system, sans-serif;
   --ifm-heading-font-family: 'Lexend', 'Rubik', system-ui, -apple-system, sans-serif;
   --ifm-code-font-size: 95%;
-  --docusaurus-highlighted-code-line-bg: rgba(37, 99, 205, 0.14);
+  --docusaurus-highlighted-code-line-bg: rgba(50, 157, 210, 0.14);
 }
 
 [data-theme='dark'] {
-  /* Biến màu gốc từ althruist/Portfolio (Dark Mode - tinh chỉnh đạt chuẩn WCAG AA) */
-  --color-basic: rgb(0, 0, 0);
-  --color-primary: rgb(43, 101, 217);
-  --color-secondary: rgb(255, 108, 75);
-  --color-background: rgb(17, 25, 41);
-  --color-card: rgba(24, 35, 58, 0.9);
-  --color-hovercard: rgba(30, 44, 72, 0.96);
-  --color-code-text: rgb(180, 206, 255);
-  --color-code-title: rgb(123, 255, 176);
-  --color-card-outline: rgba(52, 76, 130, 0.78);
-  --color-link: rgb(140, 178, 255);
-  --color-link-active: rgb(255, 108, 75);
-  --color-text: rgb(255, 238, 221);
-  --color-alt-text: rgba(226, 218, 210, 0.84);
-  --color-title-text: rgb(202, 210, 255);
-  --color-shadow: rgba(5, 9, 32, 0.55);
-  --color-button-unselected: rgba(0, 0, 0, 0.438);
-  --color-button-hover-selectable: rgba(34, 11, 5, 0.699);
-  --color-button-text-selected: rgb(70, 31, 25);
+  /* 60-30-10 Dark Mode: 60% #080F18, 30% #329DD2, 10% #FF4D29 */
+  --color-primary: #329dd2;
+  --color-secondary: #ff4d29;
+  --color-secondary-hover: #ff6444;
+  --color-on-secondary: #080f18;
+  --color-background: #080f18;
+  --color-card: #0d1724;
+  --color-card-outline: rgba(50, 157, 210, 0.24);
+  --color-link: #4bb2e6;
+  --color-text: #e2ecf6;
+  --color-alt-text: #8fa6c2;
+  --color-title-text: #f8fafc;
+  --color-shadow: rgba(0, 0, 0, 0.5);
 
   /* Đồng bộ sang hệ biến Infima của Docusaurus (Dark) */
-  --ifm-color-primary: #7aaaff;
-  --ifm-color-primary-dark: #5894ff;
-  --ifm-color-primary-darker: #4789ff;
-  --ifm-color-primary-darkest: #1468ff;
-  --ifm-color-primary-light: #9cc0ff;
-  --ifm-color-primary-lighter: #adcbff;
-  --ifm-color-primary-lightest: #e0ecff;
+  --ifm-color-primary: #329dd2;
+  --ifm-color-primary-dark: #278ec1;
+  --ifm-color-primary-darker: #2586b6;
+  --ifm-color-primary-darkest: #1e6e96;
+  --ifm-color-primary-light: #4caad8;
+  --ifm-color-primary-lighter: #59b0dc;
+  --ifm-color-primary-lightest: #82c4e5;
 
   --ifm-background-color: var(--color-background);
   --ifm-background-surface-color: var(--color-card);
   --ifm-font-color-base: var(--color-text);
   --ifm-heading-color: var(--color-title-text);
-  --docusaurus-highlighted-code-line-bg: rgba(122, 170, 255, 0.16);
+  --docusaurus-highlighted-code-line-bg: rgba(50, 157, 210, 0.18);
 }
 
 /* Nền trang & vùng bôi đen chữ đặc trưng của althruist */
@@ -114,24 +102,24 @@ body {
 
 *::selection {
   background-color: var(--color-primary);
-  color: var(--color-secondary);
+  color: #ffffff;
 }
 
-/* Navbar nổi dạng viên thuốc kính mờ (Floating Glass Pill Header)
+/* Navbar sắc nét toàn chiều rộng (Editorial Sticky Header)
    Đặt backdrop-filter trên ::before để không tạo containing block làm cắt cụt NavbarMobileSidebar */
 .navbar {
   background: transparent !important;
   border: none;
-  border-radius: 999px;
+  border-radius: 0;
   box-shadow: none;
-  width: min(92%, 1180px);
-  margin: 14px auto 0;
-  padding: 0.5rem 1.35rem;
+  width: 100%;
+  margin: 0;
+  padding: 0.45rem 1.75rem;
   position: sticky;
-  top: 14px;
+  top: 0;
   z-index: 1000;
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.25s ease !important;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.22s ease !important;
 }
 
 .navbar::before {
@@ -140,12 +128,14 @@ body {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-color: var(--color-card);
+  background-color: rgba(248, 250, 252, 0.88);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--color-card-outline);
-  border-radius: inherit;
-  box-shadow: 0 8px 28px var(--color-shadow);
+  border-bottom: 1px solid var(--color-card-outline);
+}
+
+[data-theme='dark'] .navbar::before {
+  background-color: rgba(8, 15, 24, 0.88);
 }
 
 /* Giữ nguyên vùng hiển thị toàn màn hình cho menu trượt mobile */
@@ -156,70 +146,95 @@ body {
 }
 
 .navbar-sidebar {
-  background-color: rgb(245, 249, 255) !important;
+  background-color: #f8fafc !important;
 }
 
 [data-theme='dark'] .navbar-sidebar {
-  background-color: rgb(17, 25, 41) !important;
+  background-color: #080f18 !important;
 }
 
-/* Ẩn hoàn toàn cả khoảng cách top: 14px khi cuộn xuống */
 .navbar[class*='navbarHidden']:not(.navbar-sidebar--show) {
-  transform: translate3d(0, calc(-100% - 28px), 0) !important;
+  transform: translate3d(0, -100%, 0) !important;
   opacity: 0;
   pointer-events: none;
 }
 
 .navbar__brand {
   font-weight: 800;
-  font-size: 1.2rem;
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   color: var(--color-title-text) !important;
 }
 
 .navbar__logo img {
-  border-radius: 50%;
-  border: 2px solid var(--color-secondary);
-  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  border-radius: 8px;
+  border: 2px solid var(--color-primary);
+  transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
 .navbar__logo img:hover {
-  transform: scale(1.12) rotate(-4deg);
+  transform: scale(1.06);
+  border-color: var(--color-secondary);
 }
 
 .navbar__item.navbar__link {
+  position: relative;
   font-weight: 700;
-  border-radius: 999px;
-  padding: 0.35rem 0.95rem;
-  margin: 0 0.15rem;
-  color: var(--color-title-text);
-  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  font-size: 0.92rem;
+  letter-spacing: 0.02em;
+  border-radius: 0;
+  padding: 0.45rem 0.75rem;
+  margin: 0 0.2rem;
+  color: var(--color-alt-text);
+  transition: color 0.2s ease;
+}
+
+.navbar__item.navbar__link::after {
+  content: '';
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0;
+  height: 2px;
+  background-color: var(--color-secondary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .navbar__item.navbar__link:hover,
 .navbar__item.navbar__link--active {
-  background-color: var(--color-title-text);
-  color: var(--color-background) !important;
-  transform: scale(0.95);
+  background-color: transparent;
+  color: var(--color-title-text) !important;
 }
 
-/* Tinh chỉnh ô tìm kiếm trên Floating Pill Navbar */
+.navbar__item.navbar__link:hover::after,
+.navbar__item.navbar__link--active::after {
+  transform: scaleX(1);
+}
+
+/* Ô tìm kiếm gọn gàng theo phong cách editorial */
 .navbar__search-input {
-  border-radius: 999px !important;
+  border-radius: 8px !important;
   border: 1px solid var(--color-card-outline) !important;
-  background-color: var(--color-background) !important;
+  background-color: var(--color-card) !important;
   color: var(--color-text) !important;
 }
 
 @media screen and (max-width: 996px) {
+  .navbar {
+    padding: 0.45rem 1rem;
+  }
   .navbar__search-input {
     max-width: 9.5rem;
   }
 }
 
-/* Căn chỉnh Sidebar trái & Mục lục (TOC) phải không bị đè bởi Floating Navbar */
+/* Căn chỉnh Sidebar trái & Mục lục (TOC) phải không bị đè bởi Sticky Navbar */
 div[class^='tableOfContents_'],
 aside[class^='sidebar_'] {
-  top: calc(var(--ifm-navbar-height) + 28px) !important;
+  top: calc(var(--ifm-navbar-height) + 18px) !important;
 }
 
 /* Mở rộng vùng đọc bài viết Blog trên desktop để code block & bảng biểu thoáng hơn */
@@ -254,7 +269,7 @@ aside[class^='sidebar_'] {
   }
 }
 
-/* Thẻ Card có hiệu ứng nảy (Bounce Card) của althruist */
+/* Thẻ Card sắc nét, viền mảnh tương phản cao */
 .custom-card,
 .althruist-card {
   position: relative;
@@ -262,88 +277,91 @@ aside[class^='sidebar_'] {
   border: 1px solid var(--color-card-outline);
   border-radius: var(--radius-card);
   padding: var(--padding-card);
-  box-shadow: 0 8px 28px var(--color-shadow);
+  box-shadow: 0 4px 18px var(--color-shadow);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.35s ease,
-    border-color 0.25s ease;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease,
+    border-color 0.2s ease;
 }
 
 .custom-card:hover,
 .althruist-card:hover {
-  transform: scale(1.015) translateY(-3px);
-  box-shadow: 0 14px 36px var(--color-shadow);
-  border-color: var(--color-secondary);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px var(--color-shadow);
+  border-color: var(--color-primary);
 }
 
-/* Nút bấm tròn đầy đặn kiểu althruist Button.svelte */
+/* Nút CTA chính dùng 10% màu nhấn (đỏ #EB2F33 ở Light / cam đỏ #FF4D29 ở Dark) */
 .althruist-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  padding: 0.85rem 2rem;
-  font-size: 1.05rem;
+  gap: 0.45rem;
+  padding: 0.78rem 1.6rem;
+  font-size: 0.96rem;
   font-weight: 800;
-  border-radius: 25px;
-  border: none;
-  background-color: var(--color-primary);
-  color: #ffffff !important;
+  letter-spacing: 0.02em;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background-color: var(--color-secondary);
+  color: var(--color-on-secondary) !important;
   text-decoration: none !important;
   cursor: pointer;
-  box-shadow: 0 6px 20px var(--color-shadow);
-  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
-    background-color 0.2s ease,
-    color 0.2s ease;
+  box-shadow: 0 4px 16px rgba(235, 47, 51, 0.22);
+  transition: transform 0.18s ease,
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease;
 }
 
 .althruist-btn:hover {
-  background-color: var(--color-secondary);
-  color: rgb(25, 18, 12) !important;
-  transform: scale(0.95);
+  background-color: var(--color-secondary-hover);
+  color: var(--color-on-secondary) !important;
+  transform: translateY(-2px);
 }
 
 .althruist-btn:active {
-  transform: scale(0.88);
+  transform: translateY(0);
 }
 
 .althruist-btn--outline {
-  background-color: var(--color-card);
+  background-color: transparent;
   color: var(--color-title-text) !important;
-  border: 2px solid var(--color-card-outline);
+  border: 1.5px solid var(--color-card-outline);
+  box-shadow: none;
 }
 
 .althruist-btn--outline:hover {
-  border-color: var(--color-secondary);
-  background-color: var(--color-secondary);
-  color: rgb(25, 18, 12) !important;
+  border-color: var(--color-primary);
+  background-color: rgba(50, 157, 210, 0.12);
+  color: var(--color-primary) !important;
 }
 
-/* Nhãn Tag / Category theo chuẩn althruist */
+/* Nhãn Tag / Category gọn gàng */
 .skill-badge {
   display: inline-block;
-  padding: 0.35rem 0.8rem;
-  margin: 0.2rem;
-  border-radius: 8px;
-  font-size: 0.82rem;
+  padding: 0.3rem 0.7rem;
+  margin: 0.18rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
   font-weight: 700;
   background-color: var(--color-background);
-  color: var(--color-text);
+  color: var(--color-alt-text);
   border: 1px solid var(--color-card-outline);
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  transition: border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
 }
 
 .skill-badge--featured {
   background-color: var(--color-secondary) !important;
-  color: rgb(25, 18, 12) !important;
+  color: var(--color-on-secondary) !important;
   border-color: transparent;
 }
 
 a.skill-badge--link {
   text-decoration: none !important;
-  color: var(--color-text);
+  color: var(--color-alt-text);
 }
 
 a.skill-badge--link:hover {
@@ -352,40 +370,40 @@ a.skill-badge--link:hover {
   transform: translateY(-1px);
 }
 
-/* Phong cách bài viết Blog & Code Block (không dùng backdrop-filter trên article dài để tránh lỗi sọc trắng) */
+/* Phong cách bài viết Blog & Code Block */
 main article {
   background-color: var(--color-card);
   border: 1px solid var(--color-card-outline);
   border-radius: var(--radius-card);
   padding: 2.25rem;
-  box-shadow: 0 8px 28px var(--color-shadow);
+  box-shadow: 0 4px 18px var(--color-shadow);
   margin-bottom: 2rem;
 }
 
 blockquote {
-  border-left: 5px solid var(--color-primary);
+  border-left: 4px solid var(--color-secondary);
   padding: 0.85rem 1.25rem;
   margin: 1.25rem 0;
   color: var(--color-text);
   font-style: italic;
   background-color: var(--color-background);
-  border-radius: 10px;
+  border-radius: 0 8px 8px 0;
 }
 
 div[class^='codeBlockContainer'] {
-  border-radius: 14px !important;
-  border: 2px solid var(--color-primary) !important;
-  box-shadow: 0 5px 0 var(--color-primary) !important;
+  border-radius: 10px !important;
+  border: 1px solid var(--color-card-outline) !important;
+  border-left: 3px solid var(--color-primary) !important;
+  box-shadow: 0 4px 14px var(--color-shadow) !important;
   overflow: hidden;
 }
 
 hr {
   border: none;
-  height: 4px;
-  width: 80%;
-  margin: 3rem auto;
-  background-color: var(--color-primary);
-  border-radius: 10px;
+  height: 1px;
+  width: 100%;
+  margin: 2.5rem auto;
+  background-color: var(--color-card-outline);
 }
 
 /* Footer nằm sát đáy trang, không dư khoảng trống bên dưới */
@@ -412,10 +430,6 @@ hr {
 }
 
 @media screen and (max-width: 996px) {
-  .navbar {
-    width: 95%;
-    border-radius: 24px;
-  }
   main article {
     padding: 1.25rem;
   }

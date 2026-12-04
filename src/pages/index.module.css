@@ -4,56 +4,61 @@
 
 .heroHeader {
   position: relative;
-  min-height: 76vh;
+  min-height: 70vh;
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  padding: 4rem 1.5rem 3rem;
+  padding: 4rem 1.5rem 3.5rem;
+  border-bottom: 1px solid var(--color-card-outline);
 }
 
-/* Hiệu ứng ánh sáng chuyển động mềm phía sau Hero thay cho video nặng */
+/* Hiệu ứng ánh sáng năng lượng xanh #329DD2 + đỏ/cam đỏ tương phản cao */
 .heroBackdrop {
   position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
   background: radial-gradient(
-      circle at 20% 25%,
-      rgba(69, 123, 214, 0.28) 0%,
-      transparent 52%
+      ellipse 60% 55% at 78% 38%,
+      rgba(50, 157, 210, 0.22) 0%,
+      transparent 65%
     ),
     radial-gradient(
-      circle at 80% 70%,
-      rgba(255, 166, 1, 0.22) 0%,
-      transparent 50%
+      ellipse 45% 45% at 88% 78%,
+      rgba(235, 47, 51, 0.14) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 40% 45% at 12% 20%,
+      rgba(50, 157, 210, 0.12) 0%,
+      transparent 60%
     );
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 60%, rgba(0, 0, 0, 0) 100%);
 }
 
 [data-theme='dark'] .heroBackdrop {
   background: radial-gradient(
-      circle at 20% 25%,
-      rgba(56, 116, 232, 0.32) 0%,
-      transparent 55%
+      ellipse 55% 55% at 75% 40%,
+      rgba(50, 157, 210, 0.34) 0%,
+      transparent 64%
     ),
     radial-gradient(
-      circle at 80% 65%,
-      rgba(255, 108, 75, 0.22) 0%,
-      transparent 50%
+      ellipse 42% 45% at 86% 72%,
+      rgba(255, 77, 41, 0.28) 0%,
+      transparent 58%
     );
 }
 
 .headerContent {
   position: relative;
   z-index: 1;
-  width: min(88%, 1120px);
+  width: min(92%, 1160px);
   margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 3rem;
+  gap: 3.25rem;
 }
 
 .heroTextCol {
@@ -61,12 +66,12 @@
 }
 
 .greetingTitle {
-  font-size: clamp(2.8rem, 6.2vw, 5.2rem);
+  font-size: clamp(2.6rem, 5.8vw, 4.7rem);
   font-weight: 800;
-  line-height: 1.12;
-  margin-bottom: 0.75rem;
-  color: var(--color-text);
-  letter-spacing: -0.02em;
+  line-height: 1.06;
+  margin-bottom: 1rem;
+  color: var(--color-title-text);
+  letter-spacing: -0.03em;
 }
 
 .highlightName {
@@ -76,27 +81,31 @@
 }
 
 .headline {
-  font-size: clamp(1.35rem, 2.5vw, 2.2rem);
+  font-size: clamp(1.18rem, 2.1vw, 1.55rem);
   font-weight: 700;
   color: var(--color-title-text);
   margin-top: 0;
-  margin-bottom: 1.25rem;
-  line-height: 1.3;
+  margin-bottom: 1rem;
+  line-height: 1.38;
+  max-width: 640px;
 }
 
 .intro {
-  max-width: 600px;
-  font-size: 1.12rem;
+  max-width: 580px;
+  font-size: 1.02rem;
   line-height: 1.75;
-  color: var(--color-text);
-  opacity: 0.92;
+  color: var(--color-alt-text);
   margin-bottom: 2rem;
+}
+
+.intro strong {
+  color: var(--color-title-text);
 }
 
 .buttons {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: 0.85rem;
   align-items: center;
 }
 
@@ -105,22 +114,47 @@
   position: relative;
 }
 
+.heroAvatarGlow {
+  position: absolute;
+  inset: -14px;
+  border-radius: 18px;
+  background: linear-gradient(
+    135deg,
+    rgba(50, 157, 210, 0.55) 0%,
+    rgba(235, 47, 51, 0.45) 100%
+  );
+  filter: blur(22px);
+  opacity: 0.45;
+  z-index: 0;
+  pointer-events: none;
+}
+
+[data-theme='dark'] .heroAvatarGlow {
+  background: linear-gradient(
+    135deg,
+    rgba(50, 157, 210, 0.72) 0%,
+    rgba(255, 77, 41, 0.65) 100%
+  );
+  opacity: 0.6;
+}
+
 .heroAvatarCard {
-  width: 240px;
-  height: 240px;
-  border-radius: 32px;
-  padding: 12px;
+  position: relative;
+  z-index: 1;
+  width: 256px;
+  height: 256px;
+  border-radius: 14px;
+  padding: 10px;
   background-color: var(--color-card);
-  border: 2px solid var(--color-card-outline);
-  box-shadow: 0 18px 45px var(--color-shadow);
-  transform: rotate(3deg);
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
-    border-color 0.25s ease;
+  border: 1.5px solid var(--color-primary);
+  box-shadow: 0 14px 36px var(--color-shadow);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease;
 }
 
 .heroAvatarCard:hover,
 .heroAvatarCard:active {
-  transform: rotate(-2deg) scale(1.06);
+  transform: translateY(-4px);
   border-color: var(--color-secondary);
 }
 
@@ -128,18 +162,18 @@
   position: relative;
   width: 100%;
   height: 100%;
-  border-radius: 22px;
+  border-radius: 8px;
   overflow: hidden;
 }
 
 .heroAvatar {
   width: 100%;
   height: 100%;
-  border-radius: 22px;
+  border-radius: 8px;
   object-fit: cover;
   display: block;
-  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .heroAvatarPixel {
@@ -218,9 +252,9 @@
 }
 
 .postCard:hover {
-  transform: scale(1.025) translateY(-5px);
-  box-shadow: 0 18px 42px var(--color-shadow);
-  border-color: var(--color-secondary);
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px var(--color-shadow);
+  border-color: var(--color-primary);
 }
 
 .postTopRow {
@@ -299,7 +333,7 @@
 
 .featuredBadge {
   background-color: var(--color-secondary);
-  color: rgb(25, 18, 12);
+  color: var(--color-on-secondary);
   font-size: 0.78rem;
   font-weight: 800;
   padding: 0.25rem 0.7rem;
@@ -350,23 +384,23 @@
 .readMoreBtn {
   width: 100%;
   text-align: center;
-  padding: 0.75rem 1.25rem;
-  font-size: 1rem;
+  padding: 0.7rem 1.2rem;
+  font-size: 0.94rem;
   font-weight: 800;
-  border-radius: 18px;
-  background-color: var(--color-primary);
+  letter-spacing: 0.02em;
+  border-radius: 8px;
+  background-color: var(--ifm-color-primary-darkest);
   color: #ffffff !important;
   text-decoration: none !important;
-  box-shadow: 0 6px 20px var(--color-shadow);
-  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
-    background-color 0.2s ease,
-    color 0.2s ease;
+  transition: transform 0.18s ease,
+    background-color 0.18s ease,
+    color 0.18s ease;
 }
 
 .readMoreBtn:hover {
   background-color: var(--color-secondary);
-  color: rgb(25, 18, 12) !important;
-  transform: scale(0.97);
+  color: var(--color-on-secondary) !important;
+  transform: translateY(-2px);
 }
 
 .viewAllWrap {

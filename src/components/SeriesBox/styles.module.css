@@ -12,7 +12,7 @@
 
 .seriesLabel {
   background-color: var(--color-secondary);
-  color: rgb(25, 18, 12);
+  color: var(--color-on-secondary);
   font-size: 0.78rem;
   font-weight: 800;
   padding: 0.22rem 0.65rem;
